@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HMN Handyman SG – Fast, Reliable & Affordable Home Repair</title>
+  <meta name="description" content="Singapore's most trusted handyman service. Plumbing, electrical, carpentry, painting, door locks and more. 24/7 emergency service. Call +65 9471 1713.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: '#ff661a',
+            brandHover: '#e05814',
+            darkBg: '#0f1014',
+            darkCard: '#1a1b22',
+            darkBorder: '#2a2b33',
+            lightText: '#e2e4e9',
+            mutedText: '#9ba1b0',
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+            'float': 'float 3s ease-in-out infinite',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Styles -->
+  <style>
+    body {
+      background-color: var(--darkBg, #0f1014);
+      color: var(--lightText, #e2e4e9);
+    }
+    
+    /* Clean custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f1014; }
+    ::-webkit-scrollbar-thumb { background: #ff661a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #e05814; }
+
+    /* Glass effect */
+    .glass-nav {
+      background: rgba(15, 16, 20, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .glass-card {
+      background: rgba(26, 27, 34, 0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 102, 26, 0.3);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px -10px rgba(255, 102, 26, 0.15);
+    }
+
+    /* Gradients */
+    .text-gradient {
+      background: linear-gradient(135deg, #fff 0%, #a5a5a5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .text-brand-gradient {
+      background: linear-gradient(135deg, #ff661a 0%, #ff8f54 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* WhatsApp Float */
+    .wa-float {
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+      40% {transform: translateY(-10px);}
+      60% {transform: translateY(-5px);}
+    }
+    
+    /* Reveal Animation Utility */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* Infinite Scroll Marquee */
+    .scroller {
+      max-width: 100%;
+      overflow: hidden;
+      -webkit-mask: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
+      mask: linear-gradient(90deg, transparent, white 10%, white 90%, transparent);
+    }
+    .scroller__inner {
+      padding-block: 1rem;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 1.5rem;
+      width: max-content;
+      animation: scroll 40s forwards linear infinite;
+    }
+    .scroller__inner:hover {
+      animation-play-state: paused;
+    }
+    @keyframes scroll {
+      to {
+        transform: translate(calc(-50% - 0.75rem));
+      }
+    }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden relative">
+
+  <!-- EMERGENCY BANNER -->
+  <div class="bg-brand text-white py-2 px-4 text-center text-xs md:text-sm font-semibold tracking-wide flex justify-center items-center gap-2 z-50 relative">
+    <span class="animate-pulse">🚨</span>
+    24/7 EMERGENCY SERVICE AVAILABLE — CALL <a href="tel:+6594711713" class="underline hover:text-darkBg transition"> +65 9471 1713</a> NOW
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="fixed w-full z-40 top-[36px] transition-all duration-300 glass-nav py-4">
+    <div class="container mx-auto px-6 lg:px-12 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="#" class="flex flex-col group hover:opacity-80 transition-opacity">
+        <div class="flex items-center gap-1.5 text-white">
+          <span class="text-3xl md:text-4xl font-black tracking-tighter leading-none">HMN</span>
+          <div class="flex flex-col justify-center leading-tight">
+            <span class="text-[10px] md:text-xs font-bold tracking-wider">ENGINEERING &</span>
+            <span class="text-[10px] md:text-xs font-bold tracking-wider">CONSTRUCTION</span>
+          </div>
+        </div>
+        <span class="text-[8px] md:text-[9px] text-white/70 mt-0.5 tracking-widest">UEN Number: 202426446M</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden lg:flex items-center gap-8 font-medium text-sm text-mutedText">
+        <a href="#home" class="hover:text-brand transition-colors">Home</a>
+        <a href="#about" class="hover:text-brand transition-colors">About</a>
+        <a href="#services" class="hover:text-brand transition-colors">Services</a>
+        <a href="#reviews" class="hover:text-brand transition-colors">Reviews</a>
+        <a href="#contact" class="hover:text-brand transition-colors">Contact</a>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="hidden lg:flex items-center gap-4">
+        <a href="https://wa.me/6594711713" target="_blank" class="text-sm font-semibold text-white bg-[#25D366] hover:bg-[#20b858] px-5 py-2.5 rounded-full transition-all shadow-[0_0_15px_rgba(37,211,102,0.3)] hover:shadow-[0_0_20px_rgba(37,211,102,0.5)] flex items-center gap-2">
+          <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp Us
+        </a>
+        <a href="tel:+6594711713" class="text-sm font-semibold text-white bg-brand hover:bg-brandHover px-5 py-2.5 rounded-full transition-all shadow-[0_0_15px_rgba(255,102,26,0.3)] hover:shadow-[0_0_20px_rgba(255,102,26,0.5)] flex items-center gap-2">
+          <i class="fa-solid fa-phone"></i> Call Now
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="lg:hidden text-white focus:outline-none" id="mobile-menu-btn" aria-label="Menu">
+        <i class="fa-solid fa-bars text-2xl"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div id="mobile-menu" class="fixed inset-0 bg-darkBg/95 backdrop-blur-xl z-50 flex flex-col justify-center items-center gap-8 transform translate-x-full transition-transform duration-300 lg:hidden">
+    <button id="close-menu-btn" class="absolute top-6 right-6 text-white text-3xl">&times;</button>
+    <a href="#home" class="mobile-link text-2xl font-bold text-white hover:text-brand">Home</a>
+    <a href="#about" class="mobile-link text-2xl font-bold text-white hover:text-brand">About Us</a>
+    <a href="#services" class="mobile-link text-2xl font-bold text-white hover:text-brand">Services</a>
+    <a href="#reviews" class="mobile-link text-2xl font-bold text-white hover:text-brand">Reviews</a>
+    <a href="#contact" class="mobile-link text-2xl font-bold text-white hover:text-brand">Contact</a>
+    <div class="flex flex-col gap-4 mt-4 w-64">
+      <a href="https://wa.me/6594711713" class="text-center font-semibold text-white bg-[#25D366] py-3 rounded-full flex justify-center items-center gap-2"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+      <a href="tel:+6594711713" class="text-center font-semibold text-white bg-brand py-3 rounded-full flex justify-center items-center gap-2"><i class="fa-solid fa-phone"></i> Call Us</a>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-[90vh] flex items-center">
+    <!-- Background element -->
+    <div class="absolute inset-0 z-0">
+      <img src="bg.jpg" alt="Professional Handyman" class="w-full h-full object-cover object-center opacity-30">
+      <div class="absolute inset-0 bg-gradient-to-r from-darkBg via-darkBg/90 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-transparent to-transparent"></div>
+    </div>
+    
+    <!-- Decorative Circle -->
+    <div class="absolute top-1/4 right-1/4 w-[40rem] h-[40rem] bg-brand/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
+
+    <div class="container mx-auto px-6 lg:px-12 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="max-w-2xl">
+        
+        <h1 class="text-5xl lg:text-7xl font-bold leading-[1.1] mb-6 animate-fade-in-up" style="animation-delay: 0.1s">
+          <span class="text-gradient">Cheap Handyman Service in</span>
+          <span class="text-brand-gradient block mt-2">Singapore</span>
+        </h1>
+        
+        <p class="text-lg text-mutedText mb-10 animate-fade-in-up max-w-lg leading-relaxed" style="animation-delay: 0.2s">
+          Fast, Reliable & Affordable Home Repair. From plumbing and electrical to carpentry and painting, our UEN-registered experts handle it all with zero hidden fees.
+        </p>
+        
+        <div class="flex flex-wrap gap-4 animate-fade-in-up" style="animation-delay: 0.3s">
+          <a href="https://wa.me/6594711713" class="bg-brand text-white font-bold py-4 px-8 rounded-full hover:bg-white hover:text-darkBg transition-all transform hover:-translate-y-1 shadow-[0_10px_20px_-10px_rgba(255,102,26,0.6)] flex items-center gap-2">
+            Book Now <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#services" class="bg-transparent border border-white/20 text-white font-bold py-4 px-8 rounded-full hover:bg-white/10 transition-all flex items-center gap-2">
+            View Services
+          </a>
+        </div>
+        
+        <div class="mt-12 flex items-center gap-6 pt-8 border-t border-white/10 animate-fade-in-up" style="animation-delay: 0.4s">
+          <div class="flex flex-col">
+            <span class="text-3xl font-bold text-white">500+</span>
+            <span class="text-xs text-mutedText uppercase tracking-wider font-semibold mt-1">Jobs Done</span>
+          </div>
+          <div class="w-px h-10 bg-white/10"></div>
+          <div class="flex flex-col">
+            <span class="text-3xl font-bold text-white flex items-center gap-1">5.0 <i class="fa-solid fa-star text-brand text-xl"></i></span>
+            <span class="text-xs text-mutedText uppercase tracking-wider font-semibold mt-1">Google Reviews</span>
+          </div>
+          <div class="w-px h-10 bg-white/10"></div>
+          <div class="flex flex-col">
+            <span class="text-3xl font-bold text-white">24/7</span>
+            <span class="text-xs text-mutedText uppercase tracking-wider font-semibold mt-1">Available</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Side Visual / Booking Card -->
+      <div class="hidden lg:block relative animate-fade-in-up" style="animation-delay: 0.5s">
+        <div class="glass-card p-8 rounded-2xl max-w-md ml-auto relative z-10">
+          <h3 class="text-2xl font-bold mb-2">Need a fix fast?</h3>
+          <p class="text-sm text-mutedText mb-6">WhatsApp us a photo of the issue and get an estimate within minutes.</p>
+          
+          <div class="space-y-4">
+            <div class="flex items-center gap-4 bg-darkBg/50 p-4 rounded-xl border border-white/5">
+              <div class="w-12 h-12 rounded-full bg-brand/20 flex items-center justify-center text-brand text-xl">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white text-sm">Same-Day Service</h4>
+                <p class="text-xs text-mutedText mt-1">Available across Singapore</p>
+              </div>
+            </div>
+            
+            <div class="flex items-center gap-4 bg-darkBg/50 p-4 rounded-xl border border-white/5">
+              <div class="w-12 h-12 rounded-full bg-brand/20 flex items-center justify-center text-brand text-xl">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white text-sm">Workmanship Warranty</h4>
+                <p class="text-xs text-mutedText mt-1">Quality guaranteed</p>
+              </div>
+            </div>
+            
+            <a href="https://wa.me/6594711713" class="block w-full text-center bg-[#25D366] text-white font-bold py-4 rounded-xl hover:bg-[#20b858] transition-colors mt-4">
+              <i class="fa-brands fa-whatsapp mr-2"></i> Message on WhatsApp
+            </a>
+          </div>
+        </div>
+        
+        <!-- Decoration dots -->
+        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-[radial-gradient(circle,rgba(255,102,26,0.2)_2px,transparent_2px)] bg-[length:16px_16px] z-0 rounded-full"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE / TRUST BAR -->
+  <div class="w-full bg-brand text-darkBg py-4 overflow-hidden flex border-y border-white/10 font-bold uppercase tracking-wider text-sm whitespace-nowrap">
+    <div class="animate-[marquee_20s_linear_infinite] flex items-center gap-8 px-4">
+      <span><i class="fa-solid fa-circle-check mr-2"></i> Registered Business UEN 202426446M</span>
+      <span class="opacity-30">•</span>
+      <span><i class="fa-solid fa-wrench mr-2"></i> Zero Hidden Fees</span>
+      <span class="opacity-30">•</span>
+      <span><i class="fa-solid fa-star mr-2"></i> 5-Star Rated</span>
+      <span class="opacity-30">•</span>
+      <span><i class="fa-solid fa-truck-fast mr-2"></i> Island-wide Coverage</span>
+      <span class="opacity-30">•</span>
+      <span><i class="fa-solid fa-circle-check mr-2"></i> Registered Business UEN 202426446M</span>
+      <span class="opacity-30">•</span>
+      <span><i class="fa-solid fa-wrench mr-2"></i> Zero Hidden Fees</span>
+      <span class="opacity-30">•</span>
+      <span><i class="fa-solid fa-star mr-2"></i> 5-Star Rated</span>
+      <span class="opacity-30">•</span>
+      <span><i class="fa-solid fa-truck-fast mr-2"></i> Island-wide Coverage</span>
+    </div>
+  </div>
+
+  <style>
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+  </style>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="py-24 relative">
+    <div class="container mx-auto px-6 lg:px-12">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left text -->
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2 text-brand text-xs font-bold uppercase tracking-widest mb-4">
+            <span class="w-8 h-px bg-brand"></span> Who We Are
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white leading-tight">
+            Singapore's <span class="text-brand-gradient">Trusted</span> One-Stop Handymen
+          </h2>
+          <p class="text-mutedText mb-8 leading-relaxed">
+            HMN Handyman SG Engineering & Construction Pte Ltd is your one-stop provider for all home and office repair needs. With a team of certified and experienced technicians, we deliver quality workmanship at honest, affordable rates — no hidden charges, no surprises.
+          </p>
+          
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-darkBorder border border-white/5 flex items-center justify-center text-brand shrink-0">
+                <i class="fa-solid fa-bolt-lightning"></i>
+              </div>
+              <div>
+                <h4 class="text-white font-semibold text-sm mb-1">Fast Response</h4>
+                <p class="text-xs text-mutedText">Same-day and 24/7 emergency service across Singapore.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-darkBorder border border-white/5 flex items-center justify-center text-brand shrink-0">
+                <i class="fa-solid fa-tags"></i>
+              </div>
+              <div>
+                <h4 class="text-white font-semibold text-sm mb-1">Zero Hidden Fees</h4>
+                <p class="text-xs text-mutedText">Clear pricing before work starts. What we quote is what you pay.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-darkBorder border border-white/5 flex items-center justify-center text-brand shrink-0">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <div>
+                <h4 class="text-white font-semibold text-sm mb-1">Certified Team</h4>
+                <p class="text-xs text-mutedText">Licensed and experienced professionals handling all trades.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg bg-darkBorder border border-white/5 flex items-center justify-center text-brand shrink-0">
+                <i class="fa-solid fa-building"></i>
+              </div>
+              <div>
+                <h4 class="text-white font-semibold text-sm mb-1">HDB/Condo/Office</h4>
+                <p class="text-xs text-mutedText">Fully compliant repairs mimicking all guidelines.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right Info Graphic -->
+        <div class="relative reveal delay-200">
+          <div class="absolute inset-0 bg-brand/10 blur-[80px] rounded-full z-0"></div>
+          <div class="relative z-10 grid grid-cols-2 gap-4">
+            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=600" alt="Handyman working" class="rounded-2xl object-cover h-64 w-full border border-white/10 shadow-2xl mt-8">
+            <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?q=80&w=600" alt="Carpentry tools" class="rounded-2xl object-cover h-64 w-full border border-white/10 shadow-2xl">
+            
+            <!-- Float UI card -->
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 glass-card p-5 sm:p-6 rounded-2xl w-11/12 max-w-[320px] text-center shadow-2xl backdrop-blur-xl border border-white/20">
+              <div class="w-12 h-12 mx-auto bg-brand rounded-full flex items-center justify-center text-white mb-3 shadow-[0_0_15px_rgba(255,102,26,0.6)]">
+                <i class="fa-solid fa-building"></i>
+              </div>
+              <p class="text-[10px] sm:text-xs text-mutedText uppercase tracking-[0.2em] font-bold mb-1">Registered Business</p>
+              <h3 class="text-xl sm:text-2xl font-bold text-white tracking-wide">UEN: 202426446M</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="py-24 bg-darkCard relative border-y border-white/5">
+    <div class="container mx-auto px-6 lg:px-12">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <div class="inline-flex items-center gap-2 text-brand text-xs font-bold uppercase tracking-widest mb-4 justify-center">
+          <span class="w-8 h-px bg-brand"></span> What We Fix <span class="w-8 h-px bg-brand"></span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white leading-tight">
+          Comprehensive <span class="text-brand-gradient">Services</span>
+        </h2>
+        <p class="text-mutedText">From a dripping tap to a full room repaint, our versatile tradesmen handle it professionally across all of Singapore.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+        
+        <!-- Plumbing -->
+        <div class="service-card glass-card rounded-2xl overflow-hidden group reveal cursor-pointer">
+          <div class="h-48 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?q=80&w=600" alt="Plumbing" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-darkCard to-transparent"></div>
+            <div class="absolute top-4 right-4 bg-brand text-white text-[10px] font-bold uppercase tracking-wider py-1 px-3 rounded-full shadow-lg">24/7 Ready</div>
+          </div>
+          <div class="p-8 relative">
+            <div class="w-14 h-14 rounded-xl bg-darkBorder border border-white/10 flex items-center justify-center text-brand text-2xl absolute -top-10 shadow-lg backdrop-blur-xl">
+              <i class="fa-solid fa-faucet-drip"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3 mt-4 group-hover:text-brand transition-colors">Plumbing Works</h3>
+            <p class="text-sm text-mutedText mb-4 line-clamp-2">Burst pipes, toilet chokes, water heaters, and tap installations fixed right the first time.</p>
+            <ul class="text-xs text-mutedText space-y-2 mb-6">
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Pipe & leak repair</li>
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Toilet bowl choke clearance</li>
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Water heater & shower systems</li>
+            </ul>
+            <a href="https://wa.me/6594711713" class="text-white text-sm font-semibold border-b border-brand pb-1 hover:text-brand transition-colors inline-block">Book Plumbing <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></a>
+          </div>
+        </div>
+
+        <!-- Electrical -->
+        <div class="service-card glass-card rounded-2xl overflow-hidden group reveal delay-100 cursor-pointer">
+          <div class="h-48 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=600" alt="Electrical" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-darkCard to-transparent"></div>
+          </div>
+          <div class="p-8 relative">
+            <div class="w-14 h-14 rounded-xl bg-darkBorder border border-white/10 flex items-center justify-center text-brand text-2xl absolute -top-10 shadow-lg backdrop-blur-xl">
+              <i class="fa-solid fa-plug-circle-bolt"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3 mt-4 group-hover:text-brand transition-colors">Electrical Services</h3>
+            <p class="text-sm text-mutedText mb-4 line-clamp-2">Certified electricians for power failures, installations, and safety checks for homes.</p>
+            <ul class="text-xs text-mutedText space-y-2 mb-6">
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Power failure troubleshooting</li>
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Lights & fan installations</li>
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Switches, sockets & wiring</li>
+            </ul>
+            <a href="https://wa.me/6594711713" class="text-white text-sm font-semibold border-b border-brand pb-1 hover:text-brand transition-colors inline-block">Book Electrical <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></a>
+          </div>
+        </div>
+
+        <!-- Carpentry -->
+        <div class="service-card glass-card rounded-2xl overflow-hidden group reveal delay-200 cursor-pointer">
+          <div class="h-48 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?q=80&w=600" alt="Carpentry" class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all">
+            <div class="absolute inset-0 bg-gradient-to-t from-darkCard to-transparent"></div>
+          </div>
+          <div class="p-8 relative">
+            <div class="w-14 h-14 rounded-xl bg-darkBorder border border-white/10 flex items-center justify-center text-brand text-2xl absolute -top-10 shadow-lg backdrop-blur-xl">
+              <i class="fa-solid fa-hammer"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3 mt-4 group-hover:text-brand transition-colors">Carpentry Work</h3>
+            <p class="text-sm text-mutedText mb-4 line-clamp-2">Cabinet repairs, door fixing, custom shelving, and furniture assembly handled expertly.</p>
+            <ul class="text-xs text-mutedText space-y-2 mb-6">
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Door & frame repair</li>
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Cabinet hinges (standard/hydraulic)</li>
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Wardrobe & shelf fixes</li>
+            </ul>
+            <a href="https://wa.me/6594711713" class="text-white text-sm font-semibold border-b border-brand pb-1 hover:text-brand transition-colors inline-block">Book Carpentry <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></a>
+          </div>
+        </div>
+
+        <!-- Painting -->
+        <div class="service-card glass-card rounded-2xl overflow-hidden group reveal cursor-pointer">
+          <div class="h-48 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=600" alt="Painting" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-darkCard to-transparent"></div>
+          </div>
+          <div class="p-8 relative">
+            <div class="w-14 h-14 rounded-xl bg-darkBorder border border-white/10 flex items-center justify-center text-brand text-2xl absolute -top-10 shadow-lg backdrop-blur-xl">
+              <i class="fa-solid fa-paint-roller"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3 mt-4 group-hover:text-brand transition-colors">Painting Services</h3>
+            <p class="text-sm text-mutedText mb-4 line-clamp-2">Refresh your space cleanly. We provide quality wall and ceiling repainting for HDBs and Condos.</p>
+            <ul class="text-xs text-mutedText space-y-2 mb-6">
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Room & full-house painting</li>
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> HDB & Condo touch-ups</li>
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Clean finishes, no mess</li>
+            </ul>
+            <a href="https://wa.me/6594711713" class="text-white text-sm font-semibold border-b border-brand pb-1 hover:text-brand transition-colors inline-block">Book Painting <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></a>
+          </div>
+        </div>
+
+        <!-- Door Locks -->
+        <div class="service-card glass-card rounded-2xl overflow-hidden group reveal delay-100 cursor-pointer">
+          <div class="h-48 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=600" alt="Door locks" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-darkCard to-transparent"></div>
+          </div>
+          <div class="p-8 relative">
+            <div class="w-14 h-14 rounded-xl bg-darkBorder border border-white/10 flex items-center justify-center text-brand text-2xl absolute -top-10 shadow-lg backdrop-blur-xl">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3 mt-4 group-hover:text-brand transition-colors">Door & Lock Services</h3>
+            <p class="text-sm text-mutedText mb-4 line-clamp-2">Locked out or upgrading? Fast, damage-free opening and installation of modern locks.</p>
+            <ul class="text-xs text-mutedText space-y-2 mb-6">
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Smart/Digital lock installation</li>
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Broken lock repair</li>
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Door closers & handles</li>
+            </ul>
+            <a href="https://wa.me/6594711713" class="text-white text-sm font-semibold border-b border-brand pb-1 hover:text-brand transition-colors inline-block">Book Door Repair <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></a>
+          </div>
+        </div>
+
+        <!-- Waterproofing -->
+        <div class="service-card glass-card rounded-2xl overflow-hidden group reveal delay-200 cursor-pointer">
+          <div class="h-48 overflow-hidden relative">
+            <img src="https://plus.unsplash.com/premium_photo-1663089688180-444ff0066e5d?q=80&w=600" alt="Waterproofing" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-darkCard to-transparent"></div>
+          </div>
+          <div class="p-8 relative">
+            <div class="w-14 h-14 rounded-xl bg-darkBorder border border-white/10 flex items-center justify-center text-brand text-2xl absolute -top-10 shadow-lg backdrop-blur-xl">
+              <i class="fa-solid fa-droplet-slash"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3 mt-4 group-hover:text-brand transition-colors">Waterproofing</h3>
+            <p class="text-sm text-mutedText mb-4 line-clamp-2">Stop leaks effectively to prevent water damage on ceilings, walls, and bathroom tiles.</p>
+            <ul class="text-xs text-mutedText space-y-2 mb-6">
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Ceiling leak repair</li>
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Bathroom waterproofing</li>
+              <li><i class="fa-solid fa-check text-brand mr-2"></i> Water seepage sealing</li>
+            </ul>
+            <a href="https://wa.me/6594711713" class="text-white text-sm font-semibold border-b border-brand pb-1 hover:text-brand transition-colors inline-block">Book Waterproofing <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- General Callout -->
+      <div class="mt-12 glass-card rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 reveal">
+        <div class="flex items-center gap-6">
+          <div class="w-16 h-16 rounded-full bg-brand/20 flex items-center justify-center text-brand text-2xl shrink-0">
+            <i class="fa-solid fa-toolbox"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-white">General Handyman Works</h3>
+            <p class="text-sm text-mutedText mt-1">TV mounting, blinds installation, furniture assembly, HDB minor works.</p>
+          </div>
+        </div>
+        <a href="https://wa.me/6594711713" class="bg-white text-darkBg font-bold py-3 px-6 rounded-full hover:bg-brand hover:text-white transition-colors whitespace-nowrap">
+          Inquire Now
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REVIEWS SECTION -->
+  <section id="reviews" class="py-24 relative overflow-hidden">
+    <!-- Glow effect -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    
+    <div class="container mx-auto px-6 lg:px-12 relative z-10">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 reveal">
+        <div class="max-w-xl">
+          <div class="inline-flex items-center gap-2 text-brand text-xs font-bold uppercase tracking-widest mb-4">
+            <span class="w-8 h-px bg-brand"></span> Client Testimonials
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold text-white leading-tight">
+            Loved By <span class="text-brand-gradient">Singaporeans</span>
+          </h2>
+        </div>
+        
+        <!-- Google Review Badge -->
+        <div class="glass-card p-4 rounded-xl flex items-center gap-4 border border-white/10">
+          <div class="text-4xl font-bold text-white">5.0</div>
+          <div>
+            <div class="flex text-brand text-sm mb-1"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <div class="text-xs text-mutedText">74+ Verified Google Reviews</div>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center ml-2">
+            <i class="fa-brands fa-google text-lg text-blue-500"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroller reveal">
+        <div class="scroller__inner">
+          
+          <!-- Review 1 -->
+          <div class="glass-card p-8 rounded-2xl w-[350px] md:w-[400px] shrink-0">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand to-yellow-500 flex items-center justify-center text-white font-bold text-lg">H</div>
+              <div>
+                <h4 class="text-white font-bold text-sm">Hajar Baobed</h4>
+                <p class="text-xs text-mutedText">Tampines • Plumbing</p>
+              </div>
+              <div class="ml-auto text-brand text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            </div>
+            <p class="text-sm text-lightText leading-relaxed">
+               Very reasonable price and super responsive. Called them for a pipe leak under my kitchen sink — they arrived within 2 hours, fixed it cleanly and even checked the rest of the piping for free. Strongly recommend!
+            </p>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="glass-card p-8 rounded-2xl w-[350px] md:w-[400px] shrink-0">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-teal-400 flex items-center justify-center text-white font-bold text-lg">M</div>
+              <div>
+                <h4 class="text-white font-bold text-sm">Michelle Leong</h4>
+                <p class="text-xs text-mutedText">Jurong West • Electrical</p>
+              </div>
+              <div class="ml-auto text-brand text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            </div>
+            <p class="text-sm text-lightText leading-relaxed">
+              Good service and very affordable. Needed a ceiling fan installed and a faulty socket fixed — they handled both in one visit with no fuss. Will definitely call again for any future repairs at home.
+            </p>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="glass-card p-8 rounded-2xl w-[350px] md:w-[400px] shrink-0">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold text-lg">S</div>
+              <div>
+                <h4 class="text-white font-bold text-sm">Shanon Chia</h4>
+                <p class="text-xs text-mutedText">Bishan • Carpentry</p>
+              </div>
+              <div class="ml-auto text-brand text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            </div>
+            <p class="text-sm text-lightText leading-relaxed">
+              Did a very good job repairing my wardrobe door and fixing a stuck drawer. Arrived on time, brought everything needed, and the work was clean and tidy. Highly recommended for HDB carpentry repairs.
+            </p>
+          </div>
+
+          <!-- Review 4 -->
+          <div class="glass-card p-8 rounded-2xl w-[350px] md:w-[400px] shrink-0">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-emerald-400 flex items-center justify-center text-white font-bold text-lg">N</div>
+              <div>
+                <h4 class="text-white font-bold text-sm">Nasri Rahim</h4>
+                <p class="text-xs text-mutedText">Woodlands • Painting</p>
+              </div>
+              <div class="ml-auto text-brand text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            </div>
+            <p class="text-sm text-lightText leading-relaxed">
+              Great job team! Repainted my living room and fixed a few door hinges the same day. Quality was excellent — very smooth finish, no drips, and they cleaned up everything after. Very impressed.
+            </p>
+          </div>
+
+          <!-- Review 5 -->
+          <div class="glass-card p-8 rounded-2xl w-[350px] md:w-[400px] shrink-0">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-500 to-orange-400 flex items-center justify-center text-white font-bold text-lg">B</div>
+              <div>
+                <h4 class="text-white font-bold text-sm">Brian Teng</h4>
+                <p class="text-xs text-mutedText">Pasir Ris • Emergency Plumbing</p>
+              </div>
+              <div class="ml-auto text-brand text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            </div>
+            <p class="text-sm text-lightText leading-relaxed">
+              Had an emergency pipe clog late at night and called HMN in a panic. They came within 45 mins and sorted it out quickly and professionally. Will 100% keep their number saved — extremely reliable team.
+            </p>
+          </div>
+
+          <!-- DUPLICATED FOR INFINITE SCROLL -->
+          <!-- Review 1 -->
+          <div class="glass-card p-8 rounded-2xl w-[350px] md:w-[400px] shrink-0">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand to-yellow-500 flex items-center justify-center text-white font-bold text-lg">H</div>
+              <div>
+                <h4 class="text-white font-bold text-sm">Hajar Baobed</h4>
+                <p class="text-xs text-mutedText">Tampines • Plumbing</p>
+              </div>
+              <div class="ml-auto text-brand text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            </div>
+            <p class="text-sm text-lightText leading-relaxed">
+               Very reasonable price and super responsive. Called them for a pipe leak under my kitchen sink — they arrived within 2 hours, fixed it cleanly and even checked the rest of the piping for free. Strongly recommend!
+            </p>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="glass-card p-8 rounded-2xl w-[350px] md:w-[400px] shrink-0">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-teal-400 flex items-center justify-center text-white font-bold text-lg">M</div>
+              <div>
+                <h4 class="text-white font-bold text-sm">Michelle Leong</h4>
+                <p class="text-xs text-mutedText">Jurong West • Electrical</p>
+              </div>
+              <div class="ml-auto text-brand text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            </div>
+            <p class="text-sm text-lightText leading-relaxed">
+              Good service and very affordable. Needed a ceiling fan installed and a faulty socket fixed — they handled both in one visit with no fuss. Will definitely call again for any future repairs at home.
+            </p>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="glass-card p-8 rounded-2xl w-[350px] md:w-[400px] shrink-0">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold text-lg">S</div>
+              <div>
+                <h4 class="text-white font-bold text-sm">Shanon Chia</h4>
+                <p class="text-xs text-mutedText">Bishan • Carpentry</p>
+              </div>
+              <div class="ml-auto text-brand text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            </div>
+            <p class="text-sm text-lightText leading-relaxed">
+              Did a very good job repairing my wardrobe door and fixing a stuck drawer. Arrived on time, brought everything needed, and the work was clean and tidy. Highly recommended for HDB carpentry repairs.
+            </p>
+          </div>
+
+          <!-- Review 4 -->
+          <div class="glass-card p-8 rounded-2xl w-[350px] md:w-[400px] shrink-0">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-emerald-400 flex items-center justify-center text-white font-bold text-lg">N</div>
+              <div>
+                <h4 class="text-white font-bold text-sm">Nasri Rahim</h4>
+                <p class="text-xs text-mutedText">Woodlands • Painting</p>
+              </div>
+              <div class="ml-auto text-brand text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            </div>
+            <p class="text-sm text-lightText leading-relaxed">
+              Great job team! Repainted my living room and fixed a few door hinges the same day. Quality was excellent — very smooth finish, no drips, and they cleaned up everything after. Very impressed.
+            </p>
+          </div>
+
+          <!-- Review 5 -->
+          <div class="glass-card p-8 rounded-2xl w-[350px] md:w-[400px] shrink-0">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-500 to-orange-400 flex items-center justify-center text-white font-bold text-lg">B</div>
+              <div>
+                <h4 class="text-white font-bold text-sm">Brian Teng</h4>
+                <p class="text-xs text-mutedText">Pasir Ris • Emergency Plumbing</p>
+              </div>
+              <div class="ml-auto text-brand text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            </div>
+            <p class="text-sm text-lightText leading-relaxed">
+              Had an emergency pipe clog late at night and called HMN in a panic. They came within 45 mins and sorted it out quickly and professionally. Will 100% keep their number saved — extremely reliable team.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / CONTACT SECTION -->
+  <section id="contact" class="py-24 relative overflow-hidden bg-brand">
+    <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-white opacity-5 mix-blend-overlay rounded-full blur-[100px] pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-black opacity-10 mix-blend-overlay rounded-full blur-[100px] pointer-events-none"></div>
+    
+    <div class="container mx-auto px-6 lg:px-12 relative z-10 text-center max-w-4xl">
+      <h2 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight select-none">
+        Ready to get it fixed?
+      </h2>
+      <p class="text-xl text-white/90 mb-12 font-medium">
+        Message us on WhatsApp with a photo of the issue for a fast, free quotation.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+        <a href="https://wa.me/6594711713" class="w-full sm:w-auto bg-[#25D366] text-white font-bold text-lg py-4 px-10 rounded-full hover:bg-white hover:text-darkBg transition-colors shadow-2xl flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-2xl"></i> WhatsApp Us
+        </a>
+        <a href="tel:+6594711713" class="w-full sm:w-auto bg-darkBg text-white font-bold text-lg py-4 px-10 rounded-full hover:bg-white/10 transition-colors border border-transparent hover:border-white shadow-2xl flex items-center justify-center gap-2">
+          <i class="fa-solid fa-phone"></i> Call +65 9471 1713
+        </a>
+      </div>
+      <p class="text-sm text-white/70 mt-8"><i class="fa-regular fa-clock"></i> We operate 24 hours Monday to Sunday</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-darkBg pt-20 pb-10 border-t border-white/5 relative">
+    <div class="container mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        
+        <!-- Brand Col -->
+        <div class="col-span-1 md:col-span-2 lg:col-span-1">
+          <a href="#" class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 mb-6">
+            <div class="w-8 h-8 rounded-lg bg-brand flex items-center justify-center text-white">
+              <i class="fa-solid fa-wrench text-sm"></i>
+            </div>
+            HMN<span class="text-brand">Handyman</span>
+          </a>
+          <p class="text-sm text-mutedText mb-6 max-w-xs leading-relaxed">
+            HMN Handyman SG Engineering & Construction Pte Ltd. Trusted standard for honest and robust home repair works across Singapore.
+          </p>
+          <div class="flex items-center gap-4">
+            <a href="https://www.facebook.com/hmnhandymanengineeringconstruction" target="_blank" class="w-10 h-10 rounded-full bg-darkBorder border border-white/5 flex items-center justify-center text-white hover:bg-brand hover:border-brand transition-colors">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://www.linkedin.com/company/hmnhandymansg" target="_blank" class="w-10 h-10 rounded-full bg-darkBorder border border-white/5 flex items-center justify-center text-white hover:bg-brand hover:border-brand transition-colors">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-widest">Services</h4>
+          <ul class="space-y-4 text-sm text-mutedText">
+            <li><a href="#services" class="hover:text-brand transition-colors">Plumbing Works</a></li>
+            <li><a href="#services" class="hover:text-brand transition-colors">Electrical Repairs</a></li>
+            <li><a href="#services" class="hover:text-brand transition-colors">Carpentry & Woodwork</a></li>
+            <li><a href="#services" class="hover:text-brand transition-colors">Painting Service</a></li>
+            <li><a href="#services" class="hover:text-brand transition-colors">Door & Smart Locks</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-span-1 md:col-span-2 lg:col-span-2">
+          <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-widest">Contact Information</h4>
+          <ul class="space-y-4 text-sm text-mutedText">
+            <li class="flex items-start gap-4">
+              <i class="fa-solid fa-location-dot mt-1 text-brand"></i>
+              <span>11 Sam Leong Road # 01-12 Trio<br>Singapore 207903</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fa-solid fa-phone text-brand"></i>
+              <span>+65 9471 1713 / +65 9466 6793</span>
+            </li>
+          </ul>
+        </div>
+        
+      </div>
+
+      <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-mutedText">
+        <p>&copy; 2026 HMN Handyman Singapore. All Rights Reserved.</p>
+        <p>Registered Business: UEN 202426446M</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/6594711713" class="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(37,211,102,0.5)] hover:bg-[#20b858] transition-colors z-50 wa-float group" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <!-- Tooltip -->
+    <span class="absolute right-16 bg-white text-darkBg text-xs font-bold py-2 px-4 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Get Free Quote</span>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Reveal Animations
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Mobile Menu Toggle
+    const btn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('close-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const links = document.querySelectorAll('.mobile-link');
+
+    function toggleMenu() {
+      menu.classList.toggle('translate-x-full');
+      document.body.classList.toggle('overflow-hidden');
+    }
+
+    btn.addEventListener('click', toggleMenu);
+    closeBtn.addEventListener('click', toggleMenu);
+    links.forEach(link => link.addEventListener('click', toggleMenu));
+    
+    // Solid Nav on Scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 50) {
+        nav.classList.add('shadow-lg', 'border-b', 'border-white/10');
+      } else {
+        nav.classList.remove('shadow-lg', 'border-b', 'border-white/10');
+      }
+    });
+  </script>
+</body>
+</html>
